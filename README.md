@@ -4,6 +4,8 @@ easybook(수준별 맞춤 독서 서비스) 소개 랜딩 페이지. 앱(`easybo
 
 배포: https://easybook-landing-two.vercel.app (`main` 에 푸시하면 Vercel 이 자동 배포)
 
+![이지북 랜딩 첫 화면](docs/hero.png)
+
 ## 실행
 
 ```bash
