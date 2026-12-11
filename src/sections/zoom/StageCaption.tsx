@@ -15,7 +15,9 @@ export const StageCaption = ({ stage }: { stage: Stage }) => (
         <p className="font-semibold text-brand-deep">
           {stage + 1}. {STAGE_COPY[stage].title}
         </p>
-        <p className="mt-1 text-sm text-muted-foreground">{STAGE_COPY[stage].body}</p>
+        {STAGE_COPY[stage].body && (
+          <p className="mt-1 text-sm text-muted-foreground">{STAGE_COPY[stage].body}</p>
+        )}
       </m.div>
     </AnimatePresence>
   </div>

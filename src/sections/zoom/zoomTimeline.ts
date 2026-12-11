@@ -40,10 +40,10 @@ export const PIPELINE_STEPS: readonly { label: string; from: Stage }[] = [
   { label: "모두 함께 읽기", from: 4 },
 ];
 
-export const STAGE_COPY: Record<Stage, { title: string; body: string }> = {
+export const STAGE_COPY: Record<Stage, { title: string; body?: string }> = {
   0: { title: "원문 한 문장을 펼쳐요", body: "책 속 문장 하나를 가까이 들여다볼게요." },
   1: { title: "어려운 표현을 찾아요", body: "'우러러', '한 점 부끄럼'처럼 낯선 표현을 짚어요." },
   2: { title: "쉬운 말로 바꿔요", body: "뜻은 지키고, 읽는 사람의 레벨에 맞는 표현으로 바꿔요." },
   3: { title: "레벨마다 한 단계씩", body: "레벨 4부터 1까지 문장이 다시 쉬워지고, 바뀐 문장은 저장돼요." },
-  4: { title: "다음 독자는 바로 읽어요", body: "한 번 저장된 문장은 모두가 함께 읽어서 기다릴 필요가 없어요." },
+  4: { title: "다음 독자는 바로 읽어요" },
 };
