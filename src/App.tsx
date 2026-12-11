@@ -11,12 +11,9 @@ import {
   Shelf,
 } from "./sections";
 
-// 무거운 두 연출은 화면에 가까워졌을 때 코드를 불러온다
+// 무거운 책장 넘김 연출은 화면에 가까워졌을 때 코드를 불러온다
 const PageFlipSection = lazy(() =>
   import("./sections/flip").then((module) => ({ default: module.PageFlipSection })),
-);
-const ZoomSection = lazy(() =>
-  import("./sections/zoom").then((module) => ({ default: module.ZoomSection })),
 );
 
 // 애니메이션 기능(layout 포함)은 첫 화면 뒤에 따로 불러온다
@@ -38,9 +35,6 @@ export const App = () => (
           <Problem />
           <LazySection placeholderHeight="calc(525vh + 20rem)">
             <PageFlipSection />
-          </LazySection>
-          <LazySection placeholderHeight="calc(380vh + 20rem)">
-            <ZoomSection />
           </LazySection>
           <HowItWorks />
           <Shelf />
