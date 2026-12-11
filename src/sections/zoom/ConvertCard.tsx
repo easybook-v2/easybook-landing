@@ -2,7 +2,6 @@ import { m, type MotionValue } from "motion/react";
 import { ExampleBadge } from "../../components";
 import { SOURCE, type Level } from "../../constants";
 import { ConvertSentence } from "./ConvertSentence";
-import { InsightPanel } from "./InsightPanel";
 import { LevelMeter } from "./LevelMeter";
 import type { Stage } from "./zoomTimeline";
 
@@ -13,7 +12,7 @@ type Props = {
   motionStyle: { scale: MotionValue<number>; y: MotionValue<number>; opacity: MotionValue<number> };
 };
 
-/** 확대되는 변환 카드: 머리글, 레벨 미터, 문장, 단계별 설명 칸 */
+/** 확대되는 변환 카드: 머리글, 레벨 미터, 문장 */
 export const ConvertCard = ({ stage, level, motionStyle }: Props) => (
   <m.div
     style={motionStyle}
@@ -32,7 +31,5 @@ export const ConvertCard = ({ stage, level, motionStyle }: Props) => (
         <ConvertSentence level={level} stage={stage} />
       </div>
     </div>
-
-    <InsightPanel stage={stage} level={level} />
   </m.div>
 );

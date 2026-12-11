@@ -69,12 +69,6 @@ export const SENTENCE_TOKENS: readonly SentenceToken[] = [
 export const sentenceAt = (level: Level): string =>
   SENTENCE_TOKENS.map((token) => token.levels[level]).join(" ");
 
-/** 「서시」의 다음 구절(원문). 확대 변환 마지막에 문단 전체를 보여 줄 때 쓴다 */
-export const POEM_CONTINUATION: readonly string[] = [
-  "잎새에 이는 바람에도",
-  "나는 괴로워했다.",
-];
-
 /** 레벨이 한 단계 내려갈 때 바뀐 표현 (책장 뒷면 메모) */
 export const changesBetween = (from: Level, to: Level) =>
   SENTENCE_TOKENS.filter((token) => token.levels[from] !== token.levels[to]).map((token) => ({
