@@ -76,7 +76,7 @@ export const Features = () => (
           <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-8">
             <h3 className="font-hsjandari text-2xl">책마다 난이도 기억</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              「서시」는 쉽게, 「날개」는 원문 그대로. 책마다 고른 난이도를 따로 기억해요.
+              「서시」는 레벨 2, 「날개」는 레벨 5. 책마다 마지막으로 고른 레벨을 따로 기억해요.
             </p>
             <div aria-hidden="true" className="mt-auto flex gap-2 pt-6 text-xs">
               <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-deep">서시 · 레벨 2</span>
