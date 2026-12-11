@@ -31,9 +31,9 @@ export const Features = () => (
 
         <Reveal delay={0.1} className="md:row-span-2">
           <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-brand-tint to-white p-8">
-            <h3 className="font-hsjandari text-3xl">앱처럼 설치</h3>
+            <h3 className="font-hsjandari text-3xl">설치 없이 앱처럼</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              PWA로 만들어서 홈 화면에 추가하면 앱처럼 열려요.
+              앱 스토어에서 내려받지 않아도 돼요. 휴대폰 홈 화면에 아이콘으로 추가해 두면 앱처럼 바로 열려요.
             </p>
             <div className="mt-auto flex justify-center pt-8">
               {/* 원본 크기(269×202)보다 크게 늘리지 않는다 */}

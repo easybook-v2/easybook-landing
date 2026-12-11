@@ -14,7 +14,7 @@ export const Pipeline = ({ stage }: { stage: Stage }) => (
           {index > 0 && (
             <span
               aria-hidden="true"
-              className={`h-px w-3 transition-colors duration-500 sm:w-6 ${isOn ? "bg-brand" : "bg-slate-line"}`}
+              className={`hidden h-px w-6 transition-colors duration-500 sm:block ${isOn ? "bg-brand" : "bg-slate-line"}`}
             />
           )}
           <span

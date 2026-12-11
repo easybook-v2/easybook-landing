@@ -33,11 +33,11 @@ export const levelAt = (progress: number): Level => {
 
 /** 실제 서비스 동작 순서. 각 칸은 이 장면(stage)부터 켜진다 */
 export const PIPELINE_STEPS: readonly { label: string; from: Stage }[] = [
-  { label: "원문 (레벨 5)", from: 0 },
-  { label: "단어 분석", from: 1 },
-  { label: "AI 변환", from: 2 },
+  { label: "원문", from: 0 },
+  { label: "어려운 말 찾기", from: 1 },
+  { label: "쉽게 바꾸기", from: 2 },
   { label: "저장", from: 3 },
-  { label: "모두가 저장본을 읽음", from: 4 },
+  { label: "모두 함께 읽기", from: 4 },
 ];
 
 export const STAGE_COPY: Record<Stage, { title: string; body: string }> = {
