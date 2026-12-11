@@ -1,7 +1,17 @@
 import { m } from "motion/react";
 import { appMockup } from "../assets";
 import { Reveal, SectionHeading } from "../components";
-import { sentenceAt } from "../constants";
+import { sentenceAt, type Level } from "../constants";
+
+/** 난이도 바꾸기 카드의 예시 한 줄: 레벨 표시와 그 레벨의 문장 */
+const LevelLine = ({ level, tone }: { level: Level; tone: string }) => (
+  <div className="flex items-baseline gap-2">
+    <dt className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+      레벨 {level}
+    </dt>
+    <dd className={`font-hsjandari leading-relaxed ${tone}`}>{sentenceAt(level)}</dd>
+  </div>
+);
 
 /** 이어 읽기 카드의 진행 막대: 화면에 들어오면 0에서 62%까지 차오른다 */
 const ReadingProgress = () => (
@@ -66,7 +76,7 @@ export const Features = () => (
           <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-8">
             <h3 className="font-hsjandari text-2xl">책마다 난이도 기억</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              시는 쉽게, 소설은 원문으로. 책마다 고른 난이도를 따로 기억해요.
+              「서시」는 쉽게, 「날개」는 원문 그대로. 책마다 고른 난이도를 따로 기억해요.
             </p>
             <div aria-hidden="true" className="mt-auto flex gap-2 pt-6 text-xs">
               <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-deep">서시 · 레벨 2</span>
@@ -77,13 +87,14 @@ export const Features = () => (
 
         <Reveal delay={0.2}>
           <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-8">
-            <h3 className="font-hsjandari text-2xl">언제든 원문으로</h3>
+            <h3 className="font-hsjandari text-2xl">읽다가 난이도 바꾸기</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              읽다가 난이도를 바꾸면 같은 페이지가 그 레벨의 문장으로 바뀌어요.
+              어렵거나 쉬우면 바로 바꿔요. 읽던 페이지 그대로 문장만 바뀌어요.
             </p>
-            <p aria-hidden="true" className="font-hsjandari mt-auto pt-6 text-sm text-brand-deep">
-              {sentenceAt(3)}
-            </p>
+            <dl aria-hidden="true" className="mt-auto space-y-2 pt-6 text-sm">
+              <LevelLine level={5} tone="text-muted-foreground" />
+              <LevelLine level={3} tone="text-brand-deep" />
+            </dl>
           </article>
         </Reveal>
       </div>
