@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { forwardRef, type ReactNode } from "react";
 import { ExampleBadge, StartButton } from "../../components";
 import {
   LEVEL_LABEL,
@@ -21,6 +21,19 @@ const LevelBars = ({ level }: { level: Level }) => (
     ))}
   </span>
 );
+
+/**
+ * 책 한 면. 넘김 라이브러리가 ref 로 DOM 을 받아 위치와 접힘을 직접 그리므로 ref 를 그대로 넘긴다.
+ * 왼쪽 면은 오른쪽 끝, 오른쪽 면은 왼쪽 끝(책등 쪽)에 그늘이 진다
+ */
+export const BookPage = forwardRef<HTMLDivElement, { side: "left" | "right"; children: ReactNode }>(
+  ({ side, children }, ref) => (
+    <div ref={ref} className={`${side === "left" ? "paper-back" : "paper"} overflow-hidden`}>
+      <div className="h-full">{children}</div>
+    </div>
+  ),
+);
+BookPage.displayName = "BookPage";
 
 /** 책 머리글: 면 위쪽 가운데의 작은 제목과 가는 줄 */
 const RunningHead = ({ children }: { children: ReactNode }) => (
@@ -129,7 +142,7 @@ const SummaryNote = () => (
 
 /** 넓은 화면에서 책을 펼치면 왼쪽에 먼저 보이는 속표지 */
 export const TitlePage = () => (
-  <div className="paper-back flex h-full flex-col items-center justify-between rounded-l-[var(--radius)] px-7 py-8 text-center sm:px-9">
+  <div className="flex h-full flex-col items-center justify-between px-7 py-8 text-center sm:px-9">
     <ExampleBadge />
     <div>
       <p className="text-[11px] tracking-[0.3em] text-muted-foreground">이지북 문고</p>
@@ -147,7 +160,7 @@ export const TitlePage = () => (
 
 /** 책 맨 아래 장: 모두 넘기면 나오는 시작 페이지 */
 export const StartPage = () => (
-  <div className="paper flex h-full flex-col items-center justify-center gap-6 rounded-r-[var(--radius)] p-6 text-center sm:p-8">
+  <div className="flex h-full flex-col items-center justify-center gap-6 p-6 text-center sm:p-8">
     <p className="font-hsjandari text-[1.7rem] leading-snug sm:text-3xl">
       이제 내 레벨로
       <br />

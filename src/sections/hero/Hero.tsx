@@ -68,16 +68,9 @@ export const Hero = () => {
       </div>
 
       <div className="relative max-w-3xl text-center">
-        <p
-          className="animate-rise inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/80 px-4 py-1.5 text-sm text-brand-deep backdrop-blur"
-          style={riseDelay(0)}
-        >
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-          수준별 맞춤 독서 · easybook
-        </p>
         <h1
           id="hero-title"
-          className="font-hsjandari mt-6 text-[2.15rem] leading-[1.2] sm:text-6xl md:text-7xl"
+          className="font-hsjandari text-[2.15rem] leading-[1.2] sm:text-6xl md:text-7xl"
         >
           <span className="animate-rise block" style={riseDelay(0.1)}>
             내 수준에 맞게,
