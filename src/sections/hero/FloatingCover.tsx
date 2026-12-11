@@ -13,9 +13,26 @@ export type CoverPlacement = {
   depth: number;
   /** 기울기(도) */
   tilt: number;
-  /** 좁은 화면에서도 보일지 */
-  showOnMobile?: boolean;
+  /** 좁은 화면 전용 위치. 없으면 좁은 화면에서는 숨긴다 */
+  mobile?: { left: number; top: number; width: number };
 };
+
+type CoverVars = Record<`--${string}`, string>;
+
+// 넓은 화면 값과 좁은 화면 값을 CSS 변수로 넘겨 md 경계에서 CSS 가 고르게 한다
+const coverVars = ({ left, top, width, mobile }: CoverPlacement): CoverVars => ({
+  "--left": `${left}%`,
+  "--top": `${top}%`,
+  "--width": `${width}px`,
+  ...(mobile && {
+    "--m-left": `${mobile.left}%`,
+    "--m-top": `${mobile.top}%`,
+    "--m-width": `${mobile.width}px`,
+  }),
+});
+
+const POSITION_CLASS =
+  "left-(--m-left) top-(--m-top) w-(--m-width) md:left-(--left) md:top-(--top) md:w-(--width)";
 
 type Props = {
   book: Book;
@@ -32,7 +49,7 @@ const POINTER_TRAVEL = 36;
 
 /** Hero 배경에 떠 있는 책 표지 하나. 스크롤과 마우스 위치에 깊이만큼 비례해 움직인다 */
 export const FloatingCover = ({ book, placement, index, pointerX, pointerY, scrollY }: Props) => {
-  const { left, top, width, depth, tilt, showOnMobile } = placement;
+  const { depth, tilt, mobile } = placement;
   const scrollShift = useTransform(
     scrollY,
     interpolate([0, SCROLL_RANGE], [0, -SCROLL_TRAVEL * depth]),
@@ -45,8 +62,8 @@ export const FloatingCover = ({ book, placement, index, pointerX, pointerY, scro
   return (
     <m.div
       aria-hidden="true"
-      className={`absolute ${showOnMobile ? "" : "hidden md:block"}`}
-      style={{ left: `${left}%`, top: `${top}%`, width, y: scrollShift }}
+      className={`absolute ${POSITION_CLASS} ${mobile ? "" : "hidden md:block"}`}
+      style={{ ...coverVars(placement), y: scrollShift }}
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 0.35 + depth * 0.65, scale: 1 }}
       transition={{ duration: 1.1, delay: 0.25 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}

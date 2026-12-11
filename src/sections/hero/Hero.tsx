@@ -7,8 +7,9 @@ import { useHeroParallax } from "./useHeroParallax";
 const PLACEMENTS: readonly CoverPlacement[] = [
   { left: 4, top: 14, width: 118, depth: 0.9, tilt: 14 },
   { left: 16, top: 58, width: 96, depth: 0.55, tilt: -10 },
-  { left: 2, top: 76, width: 84, depth: 0.35, tilt: 8, showOnMobile: true },
-  { left: 80, top: 10, width: 108, depth: 0.75, tilt: -16, showOnMobile: true },
+  // 좁은 화면에서는 문구·버튼과 겹치지 않게 작게 줄여 화면 안쪽 모서리에 둔다
+  { left: 2, top: 76, width: 84, depth: 0.35, tilt: 8, mobile: { left: 4, top: 84, width: 52 } },
+  { left: 80, top: 10, width: 108, depth: 0.75, tilt: -16, mobile: { left: 78, top: 11, width: 60 } },
   { left: 88, top: 46, width: 92, depth: 0.45, tilt: 12 },
   { left: 72, top: 70, width: 124, depth: 1, tilt: -8 },
   { left: 28, top: 12, width: 72, depth: 0.25, tilt: 6 },
