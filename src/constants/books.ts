@@ -1,4 +1,4 @@
-// 수록 작품 13편. 표지 URL 은 easybook-api/scripts/seed/books.json 의 cover_url 을 그대로 옮겼다.
+// 수록 작품. 표지 URL 은 easybook-api/scripts/seed/books.json 의 cover_url 을 그대로 옮겼다.
 // 이미지는 저장소에 복사하지 않고 카카오 CDN 링크로만 쓴다.
 export type Book = {
   title: string;

@@ -1,15 +1,15 @@
 import { CoverImage, SectionHeading } from "../components";
 import { BOOKS, type Book } from "../constants";
 
-/** 수록 작품 13편을 가로로 흐르는 책장으로 보여 준다. 마우스를 올리거나 포커스하면 멈춘다 */
+/** 수록 작품을 가로로 흐르는 책장으로 보여 준다. 마우스를 올리거나 포커스하면 멈춘다 */
 export const Shelf = () => (
   <section aria-labelledby="shelf-title" className="overflow-x-clip bg-muted/60 py-28 md:py-36">
     <div className="px-5">
       <SectionHeading
         id="shelf-title"
         eyebrow="BOOKSHELF"
-        title={`한국 문학 ${BOOKS.length}편이 기다려요`}
-        description="저작권 보호 기간이 끝난 작품으로만 구성했어요."
+        title="저작권이 끝난 한국 문학만 담았어요"
+        description="윤동주, 김소월, 이상, 김유정… 교과서에서 만난 작품을 내 수준으로 읽어요."
       />
     </div>
 
