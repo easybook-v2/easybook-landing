@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ExampleBadge, StartButton } from "../../components";
 import {
   LEVEL_LABEL,
@@ -21,18 +22,32 @@ const LevelBars = ({ level }: { level: Level }) => (
   </span>
 );
 
+/** 책 머리글: 면 위쪽 가운데의 작은 제목과 가는 줄 */
+const RunningHead = ({ children }: { children: ReactNode }) => (
+  <p className="border-b border-[#e9e2d2] pb-2 text-center text-[11px] tracking-[0.2em] text-muted-foreground">
+    {children}
+  </p>
+);
+
+/** 쪽 번호: 오른쪽 면은 오른쪽 아래, 왼쪽 면은 왼쪽 아래 */
+const Folio = ({ number, side }: { number: number; side: "left" | "right" }) => (
+  <span className={`text-xs tabular-nums text-muted-foreground ${side === "right" ? "ml-auto" : ""}`}>
+    {number}
+  </span>
+);
+
 /** 앞면: 그 레벨의 문장. 바로 앞 레벨에서 바뀐 표현은 민트 밑줄로 짚는다 */
 export const SentencePage = ({ level, pageNumber }: { level: Level; pageNumber: number }) => {
   const previous = level < 5 ? ((level + 1) as Level) : null;
   return (
-    <div className="flex h-full flex-col p-6 sm:p-8">
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span className="inline-flex items-center gap-2 rounded-full bg-brand-tint px-3 py-1 font-medium text-brand-deep">
-          <LevelBars level={level} />
-          레벨 {level} · {LEVEL_LABEL[level]}
-        </span>
-        <span>{pageNumber}</span>
-      </div>
+    <div className="flex h-full flex-col px-7 py-5 sm:px-9 sm:py-6">
+      <RunningHead>
+        「{SOURCE.title}」 {SOURCE.author}
+      </RunningHead>
+      <span className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-brand-tint px-3 py-1 text-xs font-medium text-brand-deep">
+        <LevelBars level={level} />
+        레벨 {level} · {LEVEL_LABEL[level]}
+      </span>
 
       <p className="font-hsjandari my-auto text-[1.7rem] leading-[1.6] sm:text-3xl">
         {SENTENCE_TOKENS.map((token) => {
@@ -54,61 +69,73 @@ export const SentencePage = ({ level, pageNumber }: { level: Level; pageNumber: 
         })}
       </p>
 
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>
-          「{SOURCE.title}」 {SOURCE.author}
-        </span>
-        {level === 5 && <span>스크롤하면 넘어가요 →</span>}
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        {level === 5 && <span>스크롤하거나 아래 레벨을 눌러 넘겨요 →</span>}
+        <Folio number={pageNumber} side="right" />
       </div>
     </div>
   );
 };
 
 /** 뒷면(펼치면 왼쪽): 다음 레벨로 넘어가며 바뀐 표현 메모 */
-export const ChangeNotePage = ({ from, to }: { from: Level; to: Level | null }) => {
-  if (to === null) {
-    return (
-      <div className="flex h-full flex-col justify-center gap-4 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-widest text-brand-deep">레벨 5 → 1</p>
-        <p className="font-hsjandari text-xl leading-relaxed text-muted-foreground line-through decoration-brand/40">
-          {sentenceAt(5)}
-        </p>
-        <p className="font-hsjandari text-2xl leading-relaxed">{sentenceAt(1)}</p>
-        <p className="text-sm text-muted-foreground">뜻은 그대로, 말만 쉬워졌어요.</p>
-      </div>
-    );
-  }
-  const changes = changesBetween(from, to);
-  return (
-    <div className="flex h-full flex-col justify-center p-6 sm:p-8">
-      <p className="text-xs font-semibold tracking-widest text-brand-deep">
-        레벨 {from} → {to} 에서 바뀐 표현
-      </p>
-      <ul className="mt-5 space-y-4">
-        {changes.map((change) => (
-          <li key={change.id} className="font-hsjandari text-lg leading-snug">
-            <span className="text-muted-foreground line-through decoration-brand/50">
-              {change.before}
-            </span>
-            <span aria-hidden="true" className="mx-2 text-brand">
-              →
-            </span>
-            <span className="sr-only">에서</span>
-            <span className="text-brand-deep">{change.after}</span>
-          </li>
-        ))}
-      </ul>
+export const ChangeNotePage = ({
+  from,
+  to,
+  pageNumber,
+}: {
+  from: Level;
+  to: Level | null;
+  pageNumber: number;
+}) => (
+  <div className="flex h-full flex-col px-7 py-5 sm:px-9 sm:py-6">
+    <RunningHead>바뀐 표현</RunningHead>
+    <div className="my-auto">{to === null ? <SummaryNote /> : <ChangeList from={from} to={to} />}</div>
+    <div className="flex">
+      <Folio number={pageNumber} side="left" />
     </div>
-  );
-};
+  </div>
+);
+
+const ChangeList = ({ from, to }: { from: Level; to: Level }) => (
+  <>
+    <p className="text-xs font-semibold tracking-widest text-brand-deep">
+      레벨 {from} → {to}
+    </p>
+    <ul className="mt-5 space-y-4">
+      {changesBetween(from, to).map((change) => (
+        <li key={change.id} className="font-hsjandari text-lg leading-snug">
+          <span className="text-muted-foreground line-through decoration-brand/50">{change.before}</span>
+          <span aria-hidden="true" className="mx-2 text-brand">
+            →
+          </span>
+          <span className="sr-only">에서</span>
+          <span className="text-brand-deep">{change.after}</span>
+        </li>
+      ))}
+    </ul>
+  </>
+);
+
+const SummaryNote = () => (
+  <div className="space-y-4">
+    <p className="text-xs font-semibold tracking-widest text-brand-deep">레벨 5 → 1</p>
+    <p className="font-hsjandari text-xl leading-relaxed text-muted-foreground line-through decoration-brand/40">
+      {sentenceAt(5)}
+    </p>
+    <p className="font-hsjandari text-2xl leading-relaxed">{sentenceAt(1)}</p>
+    <p className="text-sm text-muted-foreground">뜻은 그대로, 말만 쉬워졌어요.</p>
+  </div>
+);
 
 /** 넓은 화면에서 책을 펼치면 왼쪽에 먼저 보이는 속표지 */
 export const TitlePage = () => (
-  <div className="paper-back flex h-full flex-col justify-between rounded-l-[var(--radius)] p-6 shadow-[0_10px_30px_-12px_rgb(15_60_55/0.35)] sm:p-8">
-    <ExampleBadge className="self-start" />
+  <div className="paper-back flex h-full flex-col items-center justify-between rounded-l-[var(--radius)] px-7 py-8 text-center sm:px-9">
+    <ExampleBadge />
     <div>
-      <p className="font-hsjandari text-4xl">{SOURCE.title}</p>
-      <p className="mt-2 text-muted-foreground">{SOURCE.author}</p>
+      <p className="text-[11px] tracking-[0.3em] text-muted-foreground">이지북 문고</p>
+      <p className="font-hsjandari mt-4 text-5xl">{SOURCE.title}</p>
+      <span aria-hidden="true" className="mx-auto mt-5 block h-px w-10 bg-brand" />
+      <p className="mt-5 text-muted-foreground">{SOURCE.author}</p>
     </div>
     <p className="text-sm leading-relaxed text-muted-foreground">
       한 장 넘길 때마다
@@ -120,7 +147,7 @@ export const TitlePage = () => (
 
 /** 책 맨 아래 장: 모두 넘기면 나오는 시작 페이지 */
 export const StartPage = () => (
-  <div className="paper flex h-full flex-col items-center justify-center gap-6 rounded-r-[var(--radius)] p-6 text-center shadow-[0_10px_30px_-12px_rgb(15_60_55/0.35)] sm:p-8">
+  <div className="paper flex h-full flex-col items-center justify-center gap-6 rounded-r-[var(--radius)] p-6 text-center sm:p-8">
     <p className="font-hsjandari text-[1.7rem] leading-snug sm:text-3xl">
       이제 내 레벨로
       <br />

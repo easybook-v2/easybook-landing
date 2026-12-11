@@ -6,4 +6,3 @@ export * from "./HowItWorks";
 export * from "./LazySection";
 export * from "./problem";
 export * from "./Shelf";
-export * from "./TechDesign";

@@ -9,7 +9,6 @@ import {
   LazySection,
   Problem,
   Shelf,
-  TechDesign,
 } from "./sections";
 
 // 무거운 두 연출은 화면에 가까워졌을 때 코드를 불러온다
@@ -46,7 +45,6 @@ export const App = () => (
           <HowItWorks />
           <Shelf />
           <Features />
-          <TechDesign />
           <Cta />
         </main>
         <Footer />
