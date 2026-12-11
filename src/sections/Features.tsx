@@ -13,17 +13,41 @@ const LevelLine = ({ level, tone }: { level: Level; tone: string }) => (
   </div>
 );
 
-/** 이어 읽기 카드의 진행 막대: 화면에 들어오면 0에서 62%까지 차오른다 */
+/**
+ * 이어 읽기 카드의 진행 막대: 화면에 들어올 때마다 0에서 62%까지 차오른다.
+ * 카드가 떠오르는 연출(0.7초)이 끝난 뒤 시작해야 차오르는 모습이 묻히지 않는다
+ */
 const ReadingProgress = () => (
   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
     <m.div
       className="h-full w-[62%] origin-left rounded-full bg-white"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: "all" }}
-      transition={{ duration: 1.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ amount: "all" }}
+      transition={{ duration: 1.8, delay: 0.8, ease: [0.65, 0, 0.35, 1] }}
     />
   </div>
+);
+
+/** 책마다 난이도 기억 카드의 한 줄: 작품과 그 책에 고른 레벨(칸 다섯 개 중 레벨만큼 채움) */
+const BookLevelRow = ({ title, author, level }: { title: string; author: string; level: Level }) => (
+  <li className="flex items-center justify-between gap-3 py-2.5">
+    <span className="truncate">
+      <span className="font-medium">「{title}」</span>
+      <span className="ml-1 text-xs text-muted-foreground">{author}</span>
+    </span>
+    <span className="flex shrink-0 items-center gap-2">
+      <span className="flex gap-0.5">
+        {[1, 2, 3, 4, 5].map((step) => (
+          <span
+            key={step}
+            className={`h-3 w-1.5 rounded-sm ${step <= level ? "bg-brand" : "bg-muted"}`}
+          />
+        ))}
+      </span>
+      <span className="w-12 text-right text-xs font-semibold text-brand-deep">레벨 {level}</span>
+    </span>
+  </li>
 );
 
 /** 기능 하이라이트: 벤토 그리드 */
@@ -76,12 +100,12 @@ export const Features = () => (
           <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-8">
             <h3 className="font-hsjandari text-2xl">책마다 난이도 기억</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              이 책은 레벨 2, 저 책은 레벨 5. 책마다 마지막으로 고른 레벨을 따로 기억해요.
+              읽는 책마다 고른 레벨을 따로 기억해요. 다시 열면 그 레벨 그대로예요.
             </p>
-            <div aria-hidden="true" className="mt-auto flex gap-2 pt-6 text-xs">
-              <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-deep">이 책 · 레벨 2</span>
-              <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">저 책 · 레벨 5</span>
-            </div>
+            <ul aria-hidden="true" className="mt-auto divide-y divide-border pt-4 text-sm">
+              <BookLevelRow title="서시" author="윤동주" level={2} />
+              <BookLevelRow title="동백꽃" author="김유정" level={5} />
+            </ul>
           </article>
         </Reveal>
 
