@@ -1,25 +1,16 @@
-import {
-  AnimatePresence,
-  m,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useRef, useState } from "react";
+import { m, useReducedMotion, type MotionValue } from "motion/react";
 import { ExampleBadge, SectionHeading } from "../../components";
-import { POEM_CONTINUATION, SOURCE, type Level } from "../../constants";
-import { useMediaQuery } from "../../hooks";
-import { interpolate } from "../../lib";
+import { POEM_CONTINUATION, SOURCE } from "../../constants";
 import { ConvertSentence } from "./ConvertSentence";
 import { LevelBadge } from "./LevelBadge";
 import { Pipeline } from "./Pipeline";
+import { StageCaption } from "./StageCaption";
 import { StaticConvert } from "./StaticConvert";
-import { STAGE_COPY, levelAt, stageAt, type Stage } from "./zoomTimeline";
+import { useZoomScene } from "./useZoomScene";
 
 /**
  * 핵심 연출 2: 한 문장을 크게 확대해 변환 과정을 단계별로 보여 준다.
- * 확대/복귀는 스크롤에 묶어 연속으로, 단어 교체는 장면(레벨)이 바뀔 때만 상태를 갱신해 재생한다.
+ * 움직임 줄이기 설정이면 단계별 결과를 나란히 보여 준다
  */
 export const ZoomSection = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -38,30 +29,9 @@ export const ZoomSection = () => {
   );
 };
 
+/** 스크롤에 고정된 무대: 위 파이프라인, 가운데 확대 카드, 아래 단계 설명 */
 const ZoomStage = () => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const isLarge = useMediaQuery("(min-width: 1024px)");
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  const [stage, setStage] = useState<Stage>(0);
-  const [level, setLevel] = useState<Level>(5);
-
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const nextStage = stageAt(progress);
-    const nextLevel = levelAt(progress);
-    if (nextStage !== stage) setStage(nextStage);
-    if (nextLevel !== level) setLevel(nextLevel);
-  });
-
-  // 확대된 카드가 위아래 파이프라인/설명을 덮지 않을 만큼만 키운다
-  const maxScale = isLarge ? 1.3 : 1.08;
-  const scale = useTransform(
-    scrollYProgress,
-    interpolate([0.04, 0.2, 0.88, 0.97], [1, maxScale, maxScale, 1]),
-  );
-  const rise = useTransform(scrollYProgress, interpolate([0, 0.12], [90, 0]));
-  const appear = useTransform(scrollYProgress, interpolate([0, 0.1], [0, 1]));
-  const contextOpacity = useTransform(scrollYProgress, interpolate([0.9, 0.98], [0, 1]));
-  const contextShift = useTransform(scrollYProgress, interpolate([0.9, 0.98], [16, 0]));
+  const { trackRef, stage, level, card, continuation } = useZoomScene();
 
   return (
     <div ref={trackRef} className="relative h-[380vh]">
@@ -73,24 +43,14 @@ const ZoomStage = () => {
         <div className="relative w-full max-w-2xl">
           <ExampleBadge className="absolute -top-10 right-0 z-10" />
           <m.div
-            style={{ scale, y: rise, opacity: appear }}
+            style={card}
             className="paper relative z-0 rounded-2xl border border-brand/15 px-5 py-8 shadow-[0_30px_60px_-30px_rgb(15_60_55/0.45)] will-change-transform sm:px-10 sm:py-10"
           >
             <div className="mb-4 flex justify-center">
               <LevelBadge level={level} />
             </div>
             <ConvertSentence level={level} stage={stage} />
-            <m.div
-              style={{ opacity: contextOpacity, y: contextShift }}
-              className="font-hsjandari mt-3 text-center text-lg leading-relaxed text-muted-foreground sm:text-xl"
-            >
-              {POEM_CONTINUATION.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              <p className="mt-2 font-sans text-xs">
-                「{SOURCE.title}」 {SOURCE.author} · 다음 구절은 원문
-              </p>
-            </m.div>
+            <PoemContinuation style={continuation} />
           </m.div>
         </div>
 
@@ -100,21 +60,17 @@ const ZoomStage = () => {
   );
 };
 
-const StageCaption = ({ stage }: { stage: Stage }) => (
-  <div className="relative z-10 h-20 w-full max-w-md text-center" aria-live="polite">
-    <AnimatePresence mode="wait" initial={false}>
-      <m.div
-        key={stage}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.3 }}
-      >
-        <p className="font-semibold text-brand-deep">
-          {stage + 1}. {STAGE_COPY[stage].title}
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">{STAGE_COPY[stage].body}</p>
-      </m.div>
-    </AnimatePresence>
-  </div>
+/** 변환이 끝나면 떠오르는 시의 다음 구절(원문 그대로) */
+const PoemContinuation = ({ style }: { style: { opacity: MotionValue<number>; y: MotionValue<number> } }) => (
+  <m.div
+    style={style}
+    className="font-hsjandari mt-3 text-center text-lg leading-relaxed text-muted-foreground sm:text-xl"
+  >
+    {POEM_CONTINUATION.map((line) => (
+      <p key={line}>{line}</p>
+    ))}
+    <p className="mt-2 font-sans text-xs">
+      「{SOURCE.title}」 {SOURCE.author} · 다음 구절은 원문
+    </p>
+  </m.div>
 );
