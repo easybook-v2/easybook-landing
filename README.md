@@ -1,40 +1,35 @@
-# easybook-landing
+<div align="center">
 
-easybook(수준별 맞춤 독서 서비스) 소개 랜딩 페이지. 앱(`easybook-client`)과 별개로 배포한다.
+# 이지북 소개 페이지
 
-배포: https://easybook-landing-two.vercel.app (`main` 에 푸시하면 Vercel 이 자동 배포)
+**내 수준에 맞게, 한 장씩 쉬워지는 독서**
 
-![이지북 랜딩 첫 화면](docs/hero.png)
+[소개 페이지 보기](https://easybook-landing-two.vercel.app) · [앱 열기](https://easybook2-eta.vercel.app)
 
-## 실행
+<img src="docs/hero.png" alt="이지북 소개 페이지 첫 화면" />
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # tsc -b && vite build
-npm run preview  # 빌드 결과 확인
-```
+</div>
 
-## Vercel 배포 설정
+---
 
-- Framework Preset: **Vite** (Build `npm run build`, Output `dist`)
-- 환경변수
-  - `VITE_APP_URL`: "지금 읽어보기"로 이동할 앱 주소. 비우면 `https://easybook2-eta.vercel.app`
-  - `VITE_SITE_URL`(선택): 공유 미리보기(`og:image`)의 절대 주소에 쓸 랜딩 주소. 비우면 Vercel 의 `VERCEL_PROJECT_PRODUCTION_URL` 을 쓴다
+## 이지북은
 
-## 구조
+어려운 원문을 내 읽기 레벨에 맞는 문장으로 바꿔 읽는 모바일 전자책입니다.
+이 페이지는 이지북을 처음 보는 사람에게 서비스를 소개하고 앱으로 안내합니다.
 
-- `src/sections/flip` 스크롤에 묶인 책장 넘김 (화면에 가까워지면 불러온다)
-- `src/components/start` 모든 시작 버튼의 공통 동작: 누른 순간 화면 너비가 767px 이하면 앱으로 이동, 넓으면 "모바일 전용" 안내
-- `og/og-image.html` 공유 미리보기 이미지(`public/og-image.png`, 1200×630) 원본
+## 페이지 구성
 
-## 데이터
+1. **첫 화면**: 서비스 한 줄 소개와 떠 있는 책 표지들
+2. **왜 필요한가**: 낯선 단어 하나에 막혀 읽기를 멈추게 되는 문제
+3. **책장 넘김**: 스크롤하면 한 문장이 원문에서 쉬운 단계로 차례로 바뀌는 모습
+4. **세 단계**: 레벨 테스트, 맞춤 변환, 이어 읽기
+5. **책장**: 저작권이 끝난 한국 문학 작품들
+6. **기능**: 읽다가 난이도 바꾸기, 책마다 난이도 기억, 설치 없이 앱처럼 쓰기
+7. **시작하기**: 앱으로 이동
 
-API 를 호출하지 않는다. 문장, 단어 변형, 표지 목록은 모두 `src/constants` 의 정적 데이터다.
-레벨 4~1 문장은 연출용으로 직접 쓴 예시이며 화면에 "예시 화면"으로 표시한다.
+책장 넘김에 나오는 쉬운 단계 문장은 연출용으로 직접 쓴 예시이며, 화면에 "예시 화면"으로 표시합니다.
+이지북은 모바일 전용이라 넓은 화면에서 시작 버튼을 누르면 휴대폰으로 열어 달라는 안내가 나옵니다.
 
-## import 규칙
+---
 
-다른 폴더의 코드는 그 폴더의 배럴(`index.ts`)로, 같은 폴더 안에서는 `./파일`로 가져온다.
-예외: `App.tsx` 의 코드 분할용 동적 import(`./sections/flip`, `./lib/motionFeatures`).
-확인: `npx tsc -b && npx eslint src && npx madge --circular --extensions ts,tsx src`
+실행, 배포, 구조 같은 개발 정보는 [DEVELOPMENT.md](DEVELOPMENT.md) 에 있습니다.
