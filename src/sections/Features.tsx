@@ -1,6 +1,20 @@
+import { m } from "motion/react";
 import { appMockup } from "../assets";
 import { Reveal, SectionHeading } from "../components";
 import { sentenceAt } from "../constants";
+
+/** 이어 읽기 카드의 진행 막대: 화면에 들어오면 0에서 62%까지 차오른다 */
+const ReadingProgress = () => (
+  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
+    <m.div
+      className="h-full w-[62%] origin-left rounded-full bg-white"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: "all" }}
+      transition={{ duration: 1.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    />
+  </div>
+);
 
 /** 기능 하이라이트: 벤토 그리드 */
 export const Features = () => (
@@ -22,9 +36,7 @@ export const Features = () => (
                 <span>「동백꽃」 김유정</span>
                 <span>이어서 읽기</span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
-                <div className="h-full w-[62%] rounded-full bg-white" />
-              </div>
+              <ReadingProgress />
             </div>
           </article>
         </Reveal>
