@@ -12,7 +12,7 @@ import { StaticLevels } from "./StaticLevels";
 const SHEET_COUNT = LEVELS_DESC.length;
 const PAGE_WIDTH = 370;
 const PAGE_HEIGHT = 520;
-const FLIP_MS = 800;
+const FLIP_MS = 650;
 
 /**
  * 면 번호 배치 (펼침면 = [짝수, 홀수]):
@@ -71,9 +71,11 @@ const FlipBook = () => {
     const book = bookRef.current?.pageFlip();
     if (!book || book.getState() !== "read") return;
     const target = scrollFlippedRef.current;
-    if (flippedForPage(book.getCurrentPageIndex()) === target) return;
+    const current = flippedForPage(book.getCurrentPageIndex());
+    if (current === target) return;
+    // 여러 장 떨어져 있어도 한 번에 건너뛰지 않고 한 장씩 넘긴다. 한 장이 끝나면(read) 다음 장을 넘긴다
     isAutoFlipRef.current = true;
-    book.flip(pageForFlipped(target));
+    book.flip(pageForFlipped(current + Math.sign(target - current)));
   };
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
