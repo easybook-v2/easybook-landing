@@ -1,6 +1,5 @@
 import { useReducedMotion } from "motion/react";
 import { SectionHeading } from "../../components";
-import { ConvertCard } from "./ConvertCard";
 import { Pipeline } from "./Pipeline";
 import { StageCaption } from "./StageCaption";
 import { StaticConvert } from "./StaticConvert";
@@ -27,18 +26,15 @@ export const ZoomSection = () => {
   );
 };
 
-/** 스크롤에 고정된 무대: 위 파이프라인, 가운데 확대 카드, 아래 단계 설명 */
+/** 스크롤에 고정된 무대: 위 파이프라인, 아래 단계 설명 */
 const ZoomStage = () => {
-  const { trackRef, stage, level, card } = useZoomScene();
+  const { trackRef, stage } = useZoomScene();
 
   return (
     <div ref={trackRef} className="relative h-[380vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center gap-8 overflow-x-clip px-4 pt-14 lg:gap-12">
         <div className="relative z-10">
           <Pipeline stage={stage} />
-        </div>
-        <div className="relative w-full max-w-2xl">
-          <ConvertCard stage={stage} level={level} motionStyle={card} />
         </div>
         <StageCaption stage={stage} />
       </div>

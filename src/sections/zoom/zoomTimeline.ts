@@ -1,16 +1,10 @@
-import type { Level } from "../../constants";
-
 /**
- * 확대 변환 섹션의 장면. 진행도(0~1) 구간:
- * 0 등장(0~20%) · 1 단어 분석(20~40%) · 2 쉬운 말로 교체(40~70%) · 3 레벨 5→1(70~90%) · 4 복귀(90~100%)
+ * 변환 과정 섹션의 장면. 진행도(0~1) 구간:
+ * 0 원문(0~20%) · 1 어려운 말 찾기(20~40%) · 2 쉽게 바꾸기(40~70%) · 3 레벨별 저장(70~90%) · 4 함께 읽기(90~100%)
  */
 export type Stage = 0 | 1 | 2 | 3 | 4;
 
 const STAGE_STARTS = [0, 0.2, 0.4, 0.7, 0.9] as const;
-const LEVEL_STEP_START = 0.7;
-const LEVEL_STEP_END = 0.9;
-/** 70~90% 구간에서 차례로 보여 줄 레벨 (레벨 4는 40%에서 이미 보여 준다) */
-const LATE_LEVELS: readonly Level[] = [3, 2, 1];
 
 export const stageAt = (progress: number): Stage => {
   let stage = 0;
@@ -18,17 +12,6 @@ export const stageAt = (progress: number): Stage => {
     if (progress >= start) stage = index;
   });
   return stage as Stage;
-};
-
-export const levelAt = (progress: number): Level => {
-  if (progress < STAGE_STARTS[2]) return 5;
-  if (progress < LEVEL_STEP_START) return 4;
-  const step = (LEVEL_STEP_END - LEVEL_STEP_START) / LATE_LEVELS.length;
-  const index = Math.min(
-    LATE_LEVELS.length - 1,
-    Math.floor((progress - LEVEL_STEP_START) / step),
-  );
-  return LATE_LEVELS[index];
 };
 
 /** 실제 서비스 동작 순서. 각 칸은 이 장면(stage)부터 켜진다 */
