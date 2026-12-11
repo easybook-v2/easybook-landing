@@ -76,11 +76,11 @@ export const Features = () => (
           <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-8">
             <h3 className="font-hsjandari text-2xl">책마다 난이도 기억</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              「서시」는 레벨 2, 「날개」는 레벨 5. 책마다 마지막으로 고른 레벨을 따로 기억해요.
+              이 책은 레벨 2, 저 책은 레벨 5. 책마다 마지막으로 고른 레벨을 따로 기억해요.
             </p>
             <div aria-hidden="true" className="mt-auto flex gap-2 pt-6 text-xs">
-              <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-deep">서시 · 레벨 2</span>
-              <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">날개 · 레벨 5</span>
+              <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-deep">이 책 · 레벨 2</span>
+              <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">저 책 · 레벨 5</span>
             </div>
           </article>
         </Reveal>
