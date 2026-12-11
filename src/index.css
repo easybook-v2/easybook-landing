@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* 앱(easybook-client/src/index.css)과 같은 토큰. 랜딩은 라이트 모드만 쓴다 */
+@theme inline {
+  --radius: 0.625rem;
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-primary: oklch(0.205 0 0);
+  --color-primary-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-ring: oklch(0.708 0 0);
+  /* 이지북 로고 색 */
+  --color-brand: #37baa8;
+  /* 앱 슬라이더/포커스 링의 보조 민트와 연한 회색 */
+  --color-mint: #5eb5a8;
+  --color-slate-line: #e2e8f0;
+  /* 브랜드 민트에서 명도만 바꾼 변형 */
+  --color-brand-tint: #eef8f6;
+  --color-brand-soft: #d3efea;
+  /* 글자 대비(WCAG AA)용: 흰 글자를 올리는 채움과 작은 글자는 deep(4.9:1),
+     큰 제목의 강조 글자는 text(3.3:1, 큰 글자 기준 통과). 로고 색 #37baa8 은 장식(점·선·막대)에만 쓴다 */
+  --color-brand-deep: #1f7c70;
+  --color-brand-darker: #17625a;
+  --color-brand-text: #2a9d8f;
+  /* 책장 종이 */
+  --color-paper: #fdfcf8;
+  --font-hsjandari: "HSJandari", sans-serif;
+}
+
+@font-face {
+  font-family: "HSJandari";
+  src: url("/fonts/HSJandari.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* hidden 대신 clip: sticky 고정이 깨지지 않게 가로 넘침만 자른다 */
+    overflow-x: clip;
+    word-break: keep-all;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+}
+
+/* 3D 책장: iOS Safari 도 접두사 속성이 있어야 뒷면이 숨는다 */
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 종이 질감: 아주 옅은 가로 줄과 가장자리 그늘 */
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.045), transparent 12%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgb(55 186 168 / 0.04) 27px,
+      rgb(55 186 168 / 0.04) 28px
+    );
+}
+
+.paper-back {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(to left, rgb(0 0 0 / 0.05), transparent 14%);
+}
+
+/* 표지 마키: 같은 목록을 두 번 이어 붙여 -50% 만큼 흐르게 한다 */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee:hover .animate-marquee,
+  .marquee:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+/* CTA 배경의 천천히 떠도는 민트 빛 */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, -6%, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-drift {
+    animation: drift 14s ease-in-out infinite;
+  }
+
+  .animate-drift-slow {
+    animation: drift 20s ease-in-out infinite reverse;
+  }
+}
+
+/* 첫 화면 문구: 모션 라이브러리를 기다리지 않도록 CSS 로 떠오르게 한다 (LCP 보호) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--rise-delay, 0s);
+  }
+}
+
+/* 스크롤 안내 점이 아래로 흐른다 */
+@keyframes scrollDot {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-scroll-dot {
+    animation: scrollDot 1.8s ease-in-out infinite;
+  }
+}
+
+/* 모바일 전용 안내 다이얼로그 */
+.start-dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .start-dialog[open] {
+    animation: dialogIn 0.25s ease-out;
+  }
+}
