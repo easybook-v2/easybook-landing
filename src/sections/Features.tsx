@@ -1,4 +1,5 @@
-import { m } from "motion/react";
+import { m, useInView } from "motion/react";
+import { useRef } from "react";
 import { appMockup } from "../assets";
 import { Reveal, SectionHeading } from "../components";
 import { sentenceAt, type Level } from "../constants";
@@ -17,17 +18,23 @@ const LevelLine = ({ level, tone }: { level: Level; tone: string }) => (
  * 이어 읽기 카드의 진행 막대: 화면에 들어올 때마다 0에서 62%까지 차오른다.
  * 카드가 떠오르는 연출(0.7초)이 끝난 뒤 시작해야 차오르는 모습이 묻히지 않는다
  */
-const ReadingProgress = () => (
-  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
-    <m.div
-      className="h-full w-[62%] origin-left rounded-full bg-white"
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ amount: "all" }}
-      transition={{ duration: 1.8, delay: 0.8, ease: [0.65, 0, 0.35, 1] }}
-    />
-  </div>
-);
+const ReadingProgress = () => {
+  // 크기가 0인 막대 대신 늘 크기가 있는 바탕 줄이 화면에 들어왔는지 본다
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(trackRef, { amount: "all" });
+  return (
+    <div ref={trackRef} className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
+      <m.div
+        className="h-full w-[62%] origin-left rounded-full bg-white"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: isInView ? 1 : 0 }}
+        transition={
+          isInView ? { duration: 1.6, delay: 0.5, ease: [0.65, 0, 0.35, 1] } : { duration: 0 }
+        }
+      />
+    </div>
+  );
+};
 
 /** 책마다 난이도 기억 카드의 한 줄: 작품과 그 책에 고른 레벨(칸 다섯 개 중 레벨만큼 채움) */
 const BookLevelRow = ({ title, author, level }: { title: string; author: string; level: Level }) => (
