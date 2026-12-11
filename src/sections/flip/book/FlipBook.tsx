@@ -1,9 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import HTMLFlipBook from "react-pageflip";
 import { ExampleBadge } from "../../../components";
 import { LEVELS_DESC, LEVEL_LABEL } from "../../../constants";
 import { useMediaQuery } from "../../../hooks";
+import { BookBackdrop, FloatingWords, FloorShadow } from "./BookBackdrop";
 import { BookCover, PageStack } from "./BookParts";
+import { ChangeMeter, LevelDial } from "./LevelAside";
 import { FLIP_MS, PAGE_HEIGHT, PAGE_WIDTH, SHEET_COUNT, bookWidthCss } from "./bookLayout";
 import { createBookPages } from "./bookPages";
 import { LevelNav } from "./LevelNav";
@@ -51,22 +53,26 @@ export const FlipBook = () => {
 
   return (
     <div ref={trackRef} className="relative" style={{ height: TRACK_HEIGHT }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center gap-9 overflow-x-clip px-4 pt-14">
-        <div className="relative" style={{ width: bookWidthCss(isSpread) }}>
-          <BookCover isSingle={!isSpread} />
-          <PageStacks isSpread={isSpread} flipped={flipped} />
-          {/* 한 면/두 면이 바뀌면 시작 면도 달라지므로 새로 만든다 */}
-          <HTMLFlipBook
-            key={isSpread ? "spread" : "single"}
-            ref={bookRef}
-            {...FLIP_SETTINGS}
-            {...bookEvents}
-            startPage={isSpread ? 0 : 1}
-            usePortrait={!isSpread}
-          >
-            {pages}
-          </HTMLFlipBook>
-          {!isSpread && <ExampleBadge className="absolute -top-12 right-0" />}
+      <div className="sticky top-0 isolate flex h-[100svh] flex-col items-center justify-center gap-9 overflow-x-clip px-4 pt-14">
+        <BookBackdrop />
+        <FloatingWords />
+        <div className="flex items-center gap-16">
+          {isSpread && <LevelDial flipped={flipped} />}
+          <Book isSpread={isSpread}>
+            <PageStacks isSpread={isSpread} flipped={flipped} />
+            {/* 한 면/두 면이 바뀌면 시작 면도 달라지므로 새로 만든다 */}
+            <HTMLFlipBook
+              key={isSpread ? "spread" : "single"}
+              ref={bookRef}
+              {...FLIP_SETTINGS}
+              {...bookEvents}
+              startPage={isSpread ? 0 : 1}
+              usePortrait={!isSpread}
+            >
+              {pages}
+            </HTMLFlipBook>
+          </Book>
+          {isSpread && <ChangeMeter flipped={flipped} />}
         </div>
 
         <LevelNav flipped={flipped} onSelect={goTo} />
@@ -75,6 +81,16 @@ export const FlipBook = () => {
     </div>
   );
 };
+
+/** 책 감싸개: 바닥 그림자와 하드커버 위에 면들을 얹는다 */
+const Book = ({ isSpread, children }: { isSpread: boolean; children: ReactNode }) => (
+  <div className="relative isolate" style={{ width: bookWidthCss(isSpread) }}>
+    <FloorShadow />
+    <BookCover isSingle={!isSpread} />
+    {children}
+    {!isSpread && <ExampleBadge className="absolute -top-12 right-0" />}
+  </div>
+);
 
 /** 책 아래 깔린 종이 더미. 넘긴 만큼 왼쪽이 두꺼워지고 오른쪽이 얇아진다 */
 const PageStacks = ({ isSpread, flipped }: { isSpread: boolean; flipped: number }) => {

@@ -14,7 +14,16 @@ export const LEVEL_LABEL: Record<Level, string> = {
   1: "아주 쉽게",
 };
 
-export const SOURCE = { title: "서시", author: "윤동주" } as const;
+/** 레벨마다 어떻게 읽히는지 한 줄 설명 */
+export const LEVEL_HINT: Record<Level, string> = {
+  5: "책에 실린 그대로",
+  4: "낯선 낱말만 살짝 풀어요",
+  3: "뜻은 그대로, 말은 쉽게",
+  2: "문장도 짧고 쉽게",
+  1: "처음 읽어도 술술",
+};
+
+export const SOURCE ={ title: "서시", author: "윤동주" } as const;
 
 /**
  * 문장을 이루는 단어 묶음. 레벨마다 바뀌는 표현을 정적으로 들고 있다.
